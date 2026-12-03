@@ -171,7 +171,7 @@ class OverlayController(
         }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = px(8) })
         card.addView(TextView(svc).apply {
             val reason = store.reason()
-            text = (if (reason != "다른 거") "“$reason 하려고 아낀다.” 아침에 네가 쓴 말이야.\n" else "") +
+            text = (if (reason.isNotBlank()) "“$reason 하려고 아낀다.” 아침에 네가 쓴 말이야.\n" else "") +
                 "약속 ${store.budget()}분, 지금 ${store.usedMin()}분째."
             textSize = 14f; setTextColor(0xFF687B8B.toInt()); gravity = Gravity.CENTER
             setPadding(px(12), px(10), px(12), px(10))

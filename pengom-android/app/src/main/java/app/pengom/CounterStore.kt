@@ -47,7 +47,7 @@ class CounterStore(context: Context) {
     fun usedSec(): Int { roll(); return p.getInt(K_USED, 0) }
     fun usedMin(): Int = usedSec() / 60
     fun budget(): Int? { roll(); return if (p.contains(K_BUDGET)) p.getInt(K_BUDGET, 0) else null }
-    fun reason(): String = p.getString(K_REASON, "다른 거") ?: "다른 거"
+    fun reason(): String = (p.getString(K_REASON, "") ?: "").let { if (it == "다른 거") "" else it }
     fun isOver(): Boolean { val b = budget() ?: return false; return usedSec() > b * 60 }
 
     private fun ints(key: String): List<Int> = try {
@@ -110,7 +110,7 @@ class CounterStore(context: Context) {
         2 -> "방금 거 기억나? 그 전 거는?"
         3 -> "엄지는 멀쩡하네. 나는 아님."
         4 -> "계속 녹는 중. 신경 쓰지 마."
-        5 -> "아침에 '${reason()}' 한다며."
+        5 -> reason().let { r -> if (r.isNotBlank()) "아침에 '$r' 한다며." else "아침에 ${budget()}분이라며." }
         else -> "${n}분째. 알고리즘이 너 키우는 중."
     }
 

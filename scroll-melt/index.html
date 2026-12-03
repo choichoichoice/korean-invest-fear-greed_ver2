@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>펭곰이</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +85,8 @@ svg.i { width: 18px; height: 18px; flex: none; }
   background: var(--surface); border: 2px solid var(--line); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums;
 }
 .cnt.fire svg { color: #ff8a1f; }
+.cnt.lang { cursor: pointer; color: var(--muted); min-width: 40px; justify-content: center; }
+.topbar .counters, .topbar > .lang { flex: none; }
 .cnt.shield svg { color: var(--accent); }
 
 /* ---------- hero ---------- */
@@ -268,26 +275,27 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
       <div class="scroll">
         <div class="topbar">
           <div class="title" id="p-title"><small>1일차 아침</small>오늘의 약속</div>
+          <button class="cnt lang" type="button">EN</button>
         </div>
         <div class="hero">
           <div class="bubble" id="p-bubble">오늘 몇 개만 볼래? 네가 정해.</div>
           <div class="mascot" id="p-char"></div>
         </div>
         <div class="card">
-          <label class="label" for="p-num">오늘 쇼츠, 몇 분까지 볼래?</label>
+          <label class="label" for="p-num" data-i18n="p_label">오늘 쇼츠, 몇 분까지 볼래?</label>
           <div class="budget-row">
             <input id="p-num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="31" autocomplete="off">
-            <span class="unit">분</span>
+            <span class="unit" data-i18n="unit">분</span>
           </div>
           <span class="budget-min" id="p-min"></span>
           <div class="hint" id="p-hint">딱 떨어지는 숫자(30, 60…)는 1 비틀어서 받을게.</div>
         </div>
         <div class="card">
-          <label class="label" for="p-reason">오늘 아끼는 이유</label>
-          <div class="field">오늘은 <input id="p-reason" maxlength="20" placeholder="직접 적기" autocomplete="off"> 하려고 아낀다.</div>
+          <label class="label" for="p-reason" data-i18n="p_reason">오늘 아끼는 이유</label>
+          <div class="field"><span data-i18n="p_pre">오늘은</span> <input id="p-reason" maxlength="20" placeholder="직접 적기" data-i18n-ph="p_ph" autocomplete="off"> <span data-i18n="p_post">하려고 아낀다.</span></div>
         </div>
       </div>
-      <div class="dock"><button class="btn" id="p-go">약속하기</button></div>
+      <div class="dock"><button class="btn" id="p-go" data-i18n="p_go">약속하기</button></div>
     </section>
 
     <!-- 홈 -->
@@ -296,17 +304,18 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
         <div class="topbar">
           <div class="title" id="h-title"><small>1일차</small>오늘</div>
           <div class="counters">
-            <span class="cnt fire" title="연속으로 약속을 지킨 날"><svg class="i"><use href="#i-fire"/></svg><span id="h-streak">0</span></span>
-            <span class="cnt shield" title="얼음 방패"><svg class="i"><use href="#i-shield"/></svg><span id="h-shield">1</span></span>
+            <button class="cnt lang" type="button">EN</button>
+            <span class="cnt fire" title="연속으로 약속을 지킨 날" data-i18n-title="ti_streak"><svg class="i"><use href="#i-fire"/></svg><span id="h-streak">0</span></span>
+            <span class="cnt shield" title="얼음 방패" data-i18n-title="ti_shield"><svg class="i"><use href="#i-shield"/></svg><span id="h-shield">1</span></span>
           </div>
         </div>
         <div class="hero">
           <div class="bubble" id="h-bubble">오늘은 몇 개로 버틸까.</div>
           <div class="mascot" id="h-char"></div>        </div>
         <div class="card perm" id="h-perm" hidden>
-          <span class="label">시간 재기가 꺼져 있어</span>
-          <p class="perm-text">인스타·유튜브·틱톡을 본 시간을 재려면 "사용 정보 접근"과 "다른 앱 위에 표시" 권한이 필요해. 화면 속 글자나 영상은 보지 않고, 어떤 앱이 몇 분 켜져 있었는지만 이 폰에 저장해.</p>
-          <button class="btn ghost" id="h-perm-btn">권한 켜러 가기</button>
+          <span class="label" data-i18n="perm_label">시간 재기가 꺼져 있어</span>
+          <p class="perm-text" data-i18n="perm_text">인스타·유튜브·틱톡을 본 시간을 재려면 "사용 정보 접근"과 "다른 앱 위에 표시" 권한이 필요해. 화면 속 글자나 영상은 보지 않고, 어떤 앱이 몇 분 켜져 있었는지만 이 폰에 저장해.</p>
+          <button class="btn ghost" id="h-perm-btn" data-i18n="perm_btn">권한 켜러 가기</button>
         </div>
         <div class="card today">
           <div class="ring" id="h-ring">
@@ -314,47 +323,47 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
             <div class="mid"><span class="num" id="h-count">0</span><span class="of" id="h-of">/ 31분</span></div>
           </div>
           <div class="today-side">
-            <span class="label">오늘 쇼츠 본 시간</span>
+            <span class="label" data-i18n="ring_label">오늘 쇼츠 본 시간</span>
             <span class="state" id="h-state">31분 남음</span>          </div>
         </div>
         <div class="tiles">
-          <div class="tile"><span class="label">어제 본 시간</span><span class="v" id="h-base">-</span></div>
-          <div class="tile"><span class="label">연속 기록</span><span class="v" id="h-saved">0분</span></div>
-          <div class="tile"><span class="label">이번 주 지킨 날</span><span class="v" id="h-streak2">0일</span></div>
+          <div class="tile"><span class="label" data-i18n="t_yday">어제 본 시간</span><span class="v" id="h-base">-</span></div>
+          <div class="tile"><span class="label" data-i18n="t_streak">연속 기록</span><span class="v" id="h-saved">0분</span></div>
+          <div class="tile"><span class="label" data-i18n="t_week">이번 주 지킨 날</span><span class="v" id="h-streak2">0일</span></div>
         </div>
         <details class="dev">
-          <summary>테스트 도구</summary>
+          <summary data-i18n="dev">테스트 도구</summary>
           <div class="row">
-            <button id="d-next">다음 날로 넘기기</button>
-            <button id="d-reset">처음부터 다시</button>
+            <button id="d-next" data-i18n="d_next">다음 날로 넘기기</button>
+            <button id="d-reset" data-i18n="d_reset">처음부터 다시</button>
           </div>
-          <div class="row"><button id="d-practice" hidden>연습 피드 (기록 안 됨)</button></div>
+          <div class="row"><button id="d-practice" hidden data-i18n="d_practice">연습 피드 (기록 안 됨)</button></div>
         </details>
       </div>
-      <div class="dock"><button class="btn" id="h-watch">쇼츠 보러 가기</button></div>
+      <div class="dock"><button class="btn" id="h-watch" data-i18n="watch">쇼츠 보러 가기</button></div>
     </section>
 
     <!-- 쇼츠 시뮬레이터 -->
     <section class="screen" id="feed" hidden>
-      <div class="reel" id="reel" tabindex="0" aria-label="쇼츠 피드. 아래로 넘기세요"></div>
+      <div class="reel" id="reel" tabindex="0" aria-label="쇼츠 피드. 아래로 넘기세요" data-i18n-aria="reel"></div>
       <div class="feedbar">
-        <button class="iconbtn" id="f-exit" aria-label="나가기"><svg class="i"><use href="#i-close"/></svg></button>
+        <button class="iconbtn" id="f-exit" aria-label="나가기" data-i18n-aria="exit"><svg class="i"><use href="#i-close"/></svg></button>
         <div class="meter" id="f-meter">
           <div class="top"><span class="n" id="f-n">0:00</span><span class="r" id="f-r">31분 남음</span></div>
           <div class="bar"><i id="f-bar"></i></div>
         </div>
-        <button class="iconbtn test" id="f-ff" title="테스트: 3분 지나가기">+3분</button>
+        <button class="iconbtn test" id="f-ff" title="테스트: 3분 지나가기" data-i18n-title="ff_title" data-i18n="ff">+3분</button>
       </div>
       <div class="toast" id="toast" role="status" aria-live="polite"><span class="face" id="t-face"></span><span id="t-text"></span></div>
       <div class="sheet-wrap" id="sheet" hidden>
         <div class="sheet">
           <span class="grab"></span>
           <div class="mascot" id="s-char" style="width:170px"></div>
-          <h2>네가 정한 거야.<br>내가 정한 거 아니고.</h2>
+          <h2 data-i18n-html="sheet_h">네가 정한 거야.<br>내가 정한 거 아니고.</h2>
           <div class="quote" id="s-quote"></div>
           <div class="row">
-            <button class="btn ghost" id="s-keep">그래도 본다</button>
-            <button class="btn" id="s-leave">나간다</button>
+            <button class="btn ghost" id="s-keep" data-i18n="keep">그래도 본다</button>
+            <button class="btn" id="s-leave" data-i18n="leave">나간다</button>
           </div>
         </div>
       </div>
@@ -427,7 +436,7 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
       const prev = this.mood;
       this.mood = mood; this.melt = Math.max(0, Math.min(1, melt || 0));
       if (mood === "joy" && prev !== "joy") { this.hop(1400); this.sparkUntil = performance.now() + 2200; }
-      this.el.setAttribute("aria-label", mood === "melt" ? "얼음이 녹아 심드렁한 펭곰이" : mood === "joy" ? "신나서 뛰는 펭곰이" : "얼음 위의 펭곰이");
+      this.el.setAttribute("aria-label", t(mood === "melt" ? "a_melt" : mood === "joy" ? "a_joy" : "a_idle"));
       this.frame(performance.now());
     }
     talk(ms) { this.talkUntil = performance.now() + ms; }
@@ -511,23 +520,101 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
   // 시간 기준: 예산은 "분", 오늘 쓴 시간은 "초"(S.used)로 저장한다.
   const SEED = [41, 37, 38]; // 기준선 초기값(분). 성장 계산에만 쓰고 화면에는 안 보인다.
   const SHORTS = [
-    ["🐈", "고양이가 상자에 들어감", "@meow_daily", "#3a2f5c", "#9b6bd6"],
-    ["🌶️", "마라탕 5단계 먹방", "@spicy.kim", "#5c1d12", "#e2582f"],
-    ["🧔", "아저씨가 갑자기 웃음", "@lol_clips", "#22313f", "#5f8bb0"],
-    ["🐶", "강아지 vs 로봇청소기", "@dogdog", "#3b2a14", "#c89a4b"],
-    ["🍳", "30초 만에 계란빵", "@cook30", "#4a3a10", "#e7c14a"],
-    ["⚽", "역대급 실축 모음", "@goal.fail", "#0f3a22", "#3fae6b"],
-    ["🎤", "할머니가 랩을 함", "@granny_mc", "#3a1640", "#d564c9"],
-    ["🧊", "얼음 깨는 소리 ASMR", "@asmr.ice", "#0d2f3d", "#4fb6d8"],
-    ["📉", "주식으로 망한 썰 1분 요약", "@money.cry", "#2d1414", "#b8484b"],
-    ["🐢", "바다거북 구조 영상", "@ocean.save", "#0b2d33", "#2fa4a0"],
-    ["🎬", "영화 2시간을 58초로", "@movie.fast", "#1a1a2e", "#6b6bd8"],
-    ["🧠", "MBTI별 반응 차이", "@mbti.lab", "#2a2440", "#8e7be0"],
-    ["🥡", "자취생 냉장고 털기", "@alone.life", "#3a2a1c", "#c98a54"],
-    ["🐸", "개구리 소리 10초", "@frog.fm", "#13301a", "#5bbf5f"],
-    ["🍜", "편의점 신상 라면 다 먹어봄", "@cvs.review", "#3d200d", "#e08a3a"],
-    ["🛹", "보드 타다 넘어짐", "@sk8.oops", "#1f2a33", "#7aa0b8"],
+    ["🐈", "고양이가 상자에 들어감", "Cat gets into a box", "@meow_daily", "#3a2f5c", "#9b6bd6"],
+    ["🌶️", "마라탕 5단계 먹방", "Level-5 spicy noodle challenge", "@spicy.kim", "#5c1d12", "#e2582f"],
+    ["🧔", "아저씨가 갑자기 웃음", "Guy suddenly starts laughing", "@lol_clips", "#22313f", "#5f8bb0"],
+    ["🐶", "강아지 vs 로봇청소기", "Dog vs robot vacuum", "@dogdog", "#3b2a14", "#c89a4b"],
+    ["🍳", "30초 만에 계란빵", "Egg bread in 30 seconds", "@cook30", "#4a3a10", "#e7c14a"],
+    ["⚽", "역대급 실축 모음", "Worst missed shots ever", "@goal.fail", "#0f3a22", "#3fae6b"],
+    ["🎤", "할머니가 랩을 함", "Grandma raps", "@granny_mc", "#3a1640", "#d564c9"],
+    ["🧊", "얼음 깨는 소리 ASMR", "Ice cracking ASMR", "@asmr.ice", "#0d2f3d", "#4fb6d8"],
+    ["📉", "주식으로 망한 썰 1분 요약", "How I lost it all on stocks, in 1 minute", "@money.cry", "#2d1414", "#b8484b"],
+    ["🐢", "바다거북 구조 영상", "Sea turtle rescue", "@ocean.save", "#0b2d33", "#2fa4a0"],
+    ["🎬", "영화 2시간을 58초로", "A 2-hour movie in 58 seconds", "@movie.fast", "#1a1a2e", "#6b6bd8"],
+    ["🧠", "MBTI별 반응 차이", "How each MBTI type reacts", "@mbti.lab", "#2a2440", "#8e7be0"],
+    ["🥡", "자취생 냉장고 털기", "Cooking with whatever's left in the fridge", "@alone.life", "#3a2a1c", "#c98a54"],
+    ["🐸", "개구리 소리 10초", "10 seconds of frog sounds", "@frog.fm", "#13301a", "#5bbf5f"],
+    ["🍜", "편의점 신상 라면 다 먹어봄", "Trying every new convenience-store ramen", "@cvs.review", "#3d200d", "#e08a3a"],
+    ["🛹", "보드 타다 넘어짐", "Skateboard wipeout", "@sk8.oops", "#1f2a33", "#7aa0b8"],
   ];
+
+  /* ---------- 한국어 / English ---------- */
+  const DICT = {
+    ko: {
+      p_day: "{d}일차 아침", p_head: "오늘의 약속", h_day: "{d}일차", h_head: "오늘",
+      p_label: "오늘 쇼츠, 몇 분까지 볼래?", unit: "분", p_min: "인스타·유튜브·틱톡 합쳐서",
+      p_hint: "딱 떨어지는 숫자(30, 60…)는 1 비틀어서 받을게.", p_round: "딱 떨어지면 더 보고 싶어지거든. {v}분으로 받을게.",
+      p_yday: "어제는 {m} 봤어.", p_empty: "몇 분까지 볼지 숫자로 적어줘.",
+      p_reason: "오늘 아끼는 이유", p_pre: "오늘은", p_post: "하려고 아낀다.", p_ph: "직접 적기", p_go: "약속하기",
+      first: "처음 보네. 나 펭곰이. 오늘 쇼츠 몇 분만 볼래? 네가 정해.", promised: "약속했다. {b}분. 내가 잰다.",
+      home_idle: "오늘은 몇 분으로 버틸까.", practice_done: "연습 끝. 진짜 기록은 그대로야.",
+      over_home: "약속보다 {n}분 더 봤네. 나 지금 액체임.", quick_exit: "들어갔다 바로 나왔네. 뭐야.", escaped: "오, 탈출했네.",
+      no_apps: "인스타도 유튜브도 없네. 오히려 좋아.",
+      grew: "오. 나 좀 컸다. 어제는 {m}. 오늘은?", shielded: "방패로 막았어. 연속 기록은 살았어. 오늘은?",
+      melted: "어제 좀 녹았지. 그래도 큰 건 그대로야. 오늘은?",
+      perm_label: "시간 재기가 꺼져 있어",
+      perm_text: "인스타·유튜브·틱톡을 본 시간을 재려면 \"사용 정보 접근\"과 \"다른 앱 위에 표시\" 권한이 필요해. 화면 속 글자나 영상은 보지 않고, 어떤 앱이 몇 분 켜져 있었는지만 이 폰에 저장해.",
+      perm_btn: "권한 켜러 가기", ring_label: "오늘 쇼츠 본 시간", of: "/ {b}분", left: "{n}분 남음", over: "{n}분 초과",
+      t_yday: "어제 본 시간", t_streak: "연속 기록", t_week: "이번 주 지킨 날", days: "{n}일",
+      dev: "테스트 도구", d_next: "다음 날로 넘기기", d_reset: "처음부터 다시", d_practice: "연습 피드 (기록 안 됨)",
+      watch: "쇼츠 보러 가기", watch_off: "시간 재기 켜기", ti_streak: "연속으로 약속을 지킨 날", ti_shield: "얼음 방패",
+      reel: "쇼츠 피드. 아래로 넘기세요", exit: "나가기", ff_title: "테스트: 3분 지나가기", ff: "+3분",
+      m_left: "{n}분 남음", m_over: "+{n}분 초과", share: "공유", likes: "{n}만",
+      back_again: "어? 아까 나가지 않았냐?",
+      th0: "지금 몇 분째인지 모르지? {t}분째야.", th1: "{t}분째. 아직 약속 안이긴 해.", th2: "{n}분 남음. 신중하게 골라.",
+      o0: "나 지금 액체임.", o1: "{n}분 봤는데. 뭐 봤냐?", o2: "방금 거 기억나? 그 전 거는?", o3: "엄지는 멀쩡하네. 나는 아님.",
+      o4: "계속 녹는 중. 신경 쓰지 마.", o5: "아침에 '{r}' 한다며.", o5b: "아침에 {b}분이라며.", o6: "{n}분째. 알고리즘이 너 키우는 중.",
+      sheet_h: "네가 정한 거야.<br>내가 정한 거 아니고.", keep: "그래도 본다", leave: "나간다",
+      q_own: "“{r} 하려고 아낀다.” 아침에 네가 쓴 말이야.", q_nums: "약속 {b}분, 지금 {u}분째.", keep_toast: "그래. 나는 여기서 녹고 있을게.",
+      a_melt: "얼음이 녹아 심드렁한 펭곰이", a_joy: "신나서 뛰는 펭곰이", a_idle: "얼음 위의 펭곰이",
+      poke_idle: ["왜. 할 말 있어?", "간지러워.", "찌르지 말고 약속이나 지켜.", "나 말랑해 보여도 차가워."],
+      poke_melt: ["찌르지 마. 녹는 중이야.", "지금 그럴 때야?", "…물 튄다."],
+      poke_joy: ["헤헤. 나 좀 컸지?", "오늘도 잘 해보자."],
+      lang_btn: "EN", lang_name: "Switch to English",
+    },
+    en: {
+      p_day: "Day {d} · morning", p_head: "Today's promise", h_day: "Day {d}", h_head: "Today",
+      p_label: "How many minutes of shorts today?", unit: "min", p_min: "Instagram, YouTube and TikTok combined",
+      p_hint: "Round numbers (30, 60…) get nudged by one.", p_round: "Round numbers make you want more. I'll take {v}.",
+      p_yday: "Yesterday you watched {m}.", p_empty: "Type how many minutes.",
+      p_reason: "Why you're saving time today", p_pre: "Saving it for", p_post: "today.", p_ph: "your words", p_go: "Make the promise",
+      first: "First time? I'm Pengom. How many minutes of shorts today? You decide.", promised: "Promised. {b} minutes. I'm timing it.",
+      home_idle: "How many minutes can you hold out today?", practice_done: "Practice over. Your real record didn't change.",
+      over_home: "{n} minutes over. I'm basically liquid now.", quick_exit: "In and out. Huh.", escaped: "Oh, you got out.",
+      no_apps: "No Instagram, no YouTube. Even better.",
+      grew: "Huh, I grew. Yesterday: {m}. Today?", shielded: "Shield used. Your streak survived. Today?",
+      melted: "I melted a bit yesterday. What I've grown stays. Today?",
+      perm_label: "Time tracking is off",
+      perm_text: "To time Instagram, YouTube and TikTok I need \"Usage access\" and \"Display over other apps\". I never see what's on screen, only which app was open and for how long, and it stays on this phone.",
+      perm_btn: "Turn on permissions", ring_label: "Shorts time today", of: "/ {b} min", left: "{n} min left", over: "{n} min over",
+      t_yday: "Yesterday", t_streak: "Streak", t_week: "Kept this week", days: "{n}d",
+      dev: "Test tools", d_next: "Skip to next day", d_reset: "Start over", d_practice: "Practice feed (not recorded)",
+      watch: "Go watch shorts", watch_off: "Turn on time tracking", ti_streak: "Days in a row you kept your promise", ti_shield: "Ice shields",
+      reel: "Shorts feed. Swipe down.", exit: "Leave", ff_title: "Test: skip 3 minutes", ff: "+3m",
+      m_left: "{n} min left", m_over: "+{n} min over", share: "Share", likes: "{k}K",
+      back_again: "Wait, didn't you just leave?",
+      th0: "Lost track? That's {t} minutes.", th1: "{t} minutes. Still inside your promise.", th2: "{n} minutes left. Choose carefully.",
+      o0: "I'm basically liquid now.", o1: "{n} minutes. Name one thing you watched.", o2: "Remember the last one? The one before?", o3: "Your thumb's fine. I'm not.",
+      o4: "Still melting. Don't mind me.", o5: "This morning you said '{r}'.", o5b: "This morning you said {b} minutes.", o6: "{n} minutes. The algorithm is raising you now.",
+      sheet_h: "You set this.<br>Not me.", keep: "Keep watching", leave: "I'm out",
+      q_own: "“Saving it for {r}.” Your words this morning.", q_nums: "Promise: {b} min. Now: {u} min.", keep_toast: "Fine. I'll be here, melting.",
+      a_melt: "Pengom, melting and unimpressed", a_joy: "Pengom hopping happily", a_idle: "Pengom on the ice",
+      poke_idle: ["What. Need something?", "That tickles.", "Stop poking. Keep your promise.", "I look soft. I'm still ice."],
+      poke_melt: ["Don't poke. I'm melting.", "Is this really the time?", "…you're getting splashed."],
+      poke_joy: ["Heh. I grew, right?", "Let's do it again today."],
+      lang_btn: "한", lang_name: "한국어로 보기",
+    },
+  };
+  let LANG = "ko";
+  const t = (k, p) => {
+    let s = (DICT[LANG] && DICT[LANG][k]) ?? DICT.ko[k] ?? k;
+    if (p && typeof s === "string") s = s.replace(/\{(\w+)\}/g, (_, x) => (p[x] ?? ""));
+    return s;
+  };
+  // 말풍선 문구는 [키, 값] 으로 저장해 두고 보여줄 때 번역한다 (언어를 바꿔도 따라 바뀌도록)
+  const msg = (k, p) => [k, p || {}];
+  const text = (m) => Array.isArray(m) ? t(m[0], m[1]) : (m || "");
+
   const $ = (id) => document.getElementById(id);
   // 안드로이드 앱 안에서 열리면 실제 사용 시간(네이티브)과 연결된다
   const NATIVE = window.PengomNative || null;
@@ -535,35 +622,55 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
   const fresh = () => ({
     day: 1, baseline: avg(SEED), mins: [], kept: [], size: 10.0, streak: 0, shields: 1,
     budget: null, reason: "", used: 0, fired: [], overAck: false, exitedOnce: false,
-    morningMsg: "처음 보네. 나 펭곰이. 오늘 쇼츠 몇 분만 볼래? 네가 정해.", homeMsg: "",
-    lastMelt: 0, lastJoy: false,
+    morningMsg: msg("first"), homeMsg: null, lastMelt: 0, lastJoy: false,
+    lang: /^ko\b/i.test(navigator.language || "ko") ? "ko" : "en",
   });
   let S;
   try { S = JSON.parse(localStorage.getItem("pengom-v3")) || fresh(); } catch (e) { S = fresh(); }
+  if (S.reason === "다른 거") S.reason = "";
+  if (!S.lang) S.lang = fresh().lang;
+  LANG = S.lang;
   const save = () => { try { localStorage.setItem("pengom-v3", JSON.stringify(S)); } catch (e) {} };
   const minOf = (sec) => Math.floor(sec / 60);
-  const fmtMin = (m) => m >= 60 ? Math.floor(m / 60) + "시간 " + (m % 60) + "분" : m + "분";
+  const fmtMin = (m) => LANG === "en"
+    ? (m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + " min")
+    : (m >= 60 ? Math.floor(m / 60) + "시간 " + (m % 60) + "분" : m + "분");
   const fmtClock = (sec) => minOf(sec) + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
   const usedMin = () => minOf(S.used);
   const isOver = () => S.budget && S.used > S.budget * 60;
   const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 
+  // 고정 문구: data-i18n(글자), data-i18n-html, data-i18n-ph(placeholder), data-i18n-title, data-i18n-aria
+  function applyStatic() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    document.querySelectorAll(".lang").forEach((b) => { b.textContent = t("lang_btn"); b.setAttribute("aria-label", t("lang_name")); });
+  }
+  function switchLang() {
+    S.lang = LANG = LANG === "ko" ? "en" : "ko"; save();
+    applyStatic();
+    Object.values(rig).forEach((r) => r.set(r.mood, r.melt));
+    const cur = ["promise", "home", "feed"].find((s) => !$(s).hidden);
+    if (cur === "promise") { $("p-title").innerHTML = `<small>${t("p_day", { d: S.day })}</small>${t("p_head")}`; budgetHint(); $("p-bubble").textContent = text(S.morningMsg); }
+    if (cur === "home") renderHome();
+  }
+
   const rig = { p: new Mascot($("p-char")), h: new Mascot($("h-char")), s: new Mascot($("s-char")), t: new Mascot($("t-face")) };
   const growPx = (base) => Math.round(base * Math.min(1.35, 0.9 + (S.size - 10) / 30));
   const meltNow = () => isOver() ? Math.min(1, 0.3 + (S.used / 60 - S.budget) / (S.budget * 0.9)) : 0;
 
-  function say(el, r, text) {
-    el.textContent = text; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
-    r.talk(Math.min(2600, 300 + text.length * 55));
+  function say(el, r, m) {
+    const s = text(m);
+    el.textContent = s; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+    r.talk(Math.min(2600, 300 + s.length * 55));
   }
-  const POKE = {
-    idle: ["왜. 할 말 있어?", "간지러워.", "찌르지 말고 약속이나 지켜.", "나 말랑해 보여도 차가워."],
-    melt: ["찌르지 마. 녹는 중이야.", "지금 그럴 때야?", "…물 튄다."],
-    joy: ["헤헤. 나 좀 컸지?", "오늘도 잘 해보자."],
-  };
   ["p", "h"].forEach((k) => {
     rig[k].el.addEventListener("poke", () => {
-      const pool = POKE[rig[k].mood] || POKE.idle;
+      const pool = t("poke_" + (rig[k].mood in { melt: 1, joy: 1 } ? rig[k].mood : "idle"));
       say($(k + "-bubble"), rig[k], pool[Math.floor(Math.random() * pool.length)]);
     });
   });
@@ -578,21 +685,21 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
   /* ---------- 아침 약속 (분) ---------- */
   const noRound = (v) => { v = Math.round(v); while (v % 5 === 0) v += 1; return v; };
   function renderPromise() {
-    $("p-title").innerHTML = `<small>${S.day}일차 아침</small>오늘의 약속`;
+    $("p-title").innerHTML = `<small>${t("p_day", { d: S.day })}</small>${t("p_head")}`;
     rig.p.el.style.width = growPx(200) + "px";
     rig.p.set(S.lastMelt ? "melt" : S.lastJoy ? "joy" : "idle", S.lastMelt);
     say($("p-bubble"), rig.p, S.morningMsg);
     $("p-num").value = S.lastBudget ? String(S.lastBudget) : "";
-    $("p-reason").value = S.reason && S.reason !== "다른 거" ? S.reason : "";
+    $("p-reason").value = S.reason || "";
     budgetHint();
   }
   const readBudget = () => { const v = parseInt($("p-num").value, 10); return v > 0 ? v : null; };
   function budgetHint() {
     const v = readBudget(), h = $("p-hint");
-    $("p-min").textContent = "인스타·유튜브·틱톡 합쳐서";
-    if (v && v % 5 === 0) { h.className = "hint warn"; h.textContent = "딱 떨어지면 더 보고 싶어지거든. " + (v + 1) + "분으로 받을게."; return; }
+    $("p-min").textContent = t("p_min");
+    if (v && v % 5 === 0) { h.className = "hint warn"; h.textContent = t("p_round", { v: v + 1 }); return; }
     h.className = "hint";
-    h.textContent = S.mins.length ? "어제는 " + fmtMin(S.mins[S.mins.length - 1]) + " 봤어." : "딱 떨어지는 숫자(30, 60…)는 1 비틀어서 받을게.";
+    h.textContent = S.mins.length ? t("p_yday", { m: fmtMin(S.mins[S.mins.length - 1]) }) : t("p_hint");
   }
   $("p-num").addEventListener("input", () => {
     $("p-num").value = $("p-num").value.replace(/\D/g, "").slice(0, 3);
@@ -601,15 +708,15 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
   $("p-go").onclick = () => {
     let v = readBudget();
     if (!v) {
-      const h = $("p-hint"); h.className = "hint warn"; h.textContent = "몇 분까지 볼지 숫자로 적어줘.";
+      const h = $("p-hint"); h.className = "hint warn"; h.textContent = t("p_empty");
       $("p-num").focus(); buzz(15); return;
     }
     if (v % 5 === 0) v += 1;
-    S.budget = v; S.reason = $("p-reason").value.trim() || "다른 거";
+    S.budget = v; S.reason = $("p-reason").value.trim();
     const b = S.budget;
-    S.th = [noRound(b * 0.41), noRound(b * 0.72), Math.max(1, b - 2)].filter((t) => t < b);
+    S.th = [noRound(b * 0.41), noRound(b * 0.72), Math.max(1, b - 2)].filter((x) => x < b);
     S.overTh = [3, 7, 12, 18, 26, 35, 47].map((x) => b + x);
-    S.homeMsg = "약속했다. " + b + "분. 내가 잰다.";
+    S.homeMsg = msg("promised", { b });
     S.lastMelt = 0; S.lastJoy = false;
     pushPromise();
     save(); go("home");
@@ -617,26 +724,26 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
 
   /* ---------- 홈 ---------- */
   function renderHome() {
-    $("h-title").innerHTML = `<small>${S.day}일차</small>오늘`;
+    $("h-title").innerHTML = `<small>${t("h_day", { d: S.day })}</small>${t("h_head")}`;
     $("h-streak").textContent = S.streak; $("h-shield").textContent = S.shields;
-    $("h-streak2").textContent = S.kept.slice(-7).filter(Boolean).length + "일";
+    $("h-streak2").textContent = t("days", { n: S.kept.slice(-7).filter(Boolean).length });
     rig.h.el.style.width = growPx(220) + "px";
-    say($("h-bubble"), rig.h, S.homeMsg || "오늘은 몇 분으로 버틸까.");
+    say($("h-bubble"), rig.h, S.homeMsg || msg("home_idle"));
     homeNums();
     if (NATIVE) nativeUi();
   }
   function homeNums() {
     const over = isOver(), m = meltNow(), um = usedMin();
     rig.h.set(over ? "melt" : "idle", m);
-    $("h-count").textContent = um; $("h-of").textContent = "/ " + S.budget + "분";
+    $("h-count").textContent = um; $("h-of").textContent = t("of", { b: S.budget });
     const ring = $("h-ring"), frac = Math.min(1, S.used / (S.budget * 60));
     ring.classList.toggle("over", over);
     ring.querySelector(".val").style.strokeDashoffset = (314.16 * (1 - frac)).toFixed(2);
     const st = $("h-state");
     st.className = "state" + (over ? " over" : "");
-    st.textContent = over ? (um - S.budget) + "분 초과" : Math.max(0, S.budget - um) + "분 남음";
+    st.textContent = over ? t("over", { n: um - S.budget }) : t("left", { n: Math.max(0, S.budget - um) });
     $("h-base").textContent = S.mins.length ? fmtMin(S.mins[S.mins.length - 1]) : "-";
-    $("h-saved").textContent = S.streak + "일";
+    $("h-saved").textContent = t("days", { n: S.streak });
   }
 
   /* ---------- 연습 피드: 보는 동안 실제로 시간이 흐른다 ---------- */
@@ -647,10 +754,11 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
     let html = "";
     for (let i = 0; i < n; i++) {
       const s = SHORTS[Math.floor(Math.random() * SHORTS.length)];
-      html += `<article class="short" style="background:linear-gradient(160deg, ${s[3]}, ${s[4]})">
+      const man = Math.random() * 90 + 2;
+      html += `<article class="short" style="background:linear-gradient(160deg, ${s[4]}, ${s[5]})">
         <div class="art" aria-hidden="true">${s[0]}</div>
-        <div class="side"><span>${icon("heart")}${(Math.random() * 90 + 2).toFixed(1)}만</span><span>${icon("chat")}${Math.floor(Math.random() * 900 + 40)}</span><span>${icon("share")}공유</span></div>
-        <div class="meta"><span class="user">${s[2]}</span><span class="ttl">${s[1]}</span></div>
+        <div class="side"><span>${icon("heart")}${t("likes", { n: man.toFixed(1), k: Math.round(man * 10) })}</span><span>${icon("chat")}${Math.floor(Math.random() * 900 + 40)}</span><span>${icon("share")}${t("share")}</span></div>
+        <div class="meta"><span class="user">${s[3]}</span><span class="ttl">${LANG === "en" ? s[2] : s[1]}</span></div>
       </article>`;
     }
     reel.insertAdjacentHTML("beforeend", html); made += n;
@@ -662,7 +770,7 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
     go("feed"); reel.scrollTop = 0; reel.focus({ preventScroll: true });
     updateMeter();
     clearInterval(clock); clock = setInterval(() => addTime(1), 1000);
-    if (S.exitedOnce) setTimeout(() => toast("어? 아까 나가지 않았냐?"), 350);
+    if (S.exitedOnce) setTimeout(() => toast(t("back_again")), 350);
     save();
   }
   function addTime(sec) {
@@ -676,39 +784,35 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
     const over = isOver(), left = S.budget * 60 - S.used;
     $("f-n").textContent = fmtClock(S.used);
     $("f-meter").classList.toggle("over", over);
-    $("f-r").textContent = over ? "+" + (usedMin() - S.budget) + "분 초과" : Math.ceil(left / 60) + "분 남음";
+    $("f-r").textContent = over ? t("m_over", { n: usedMin() - S.budget }) : t("m_left", { n: Math.ceil(left / 60) });
     $("f-bar").style.width = Math.min(100, S.used / (S.budget * 60) * 100) + "%";
     if (bump) { const mt = $("f-meter"); mt.classList.remove("bump"); void mt.offsetWidth; mt.classList.add("bump"); }
   }
-  function toast(text) {
+  function toast(s) {
     const m = meltNow();
     rig.t.set(m > 0 ? "melt" : "idle", m);
-    rig.t.talk(Math.min(2400, 300 + text.length * 55));
-    $("t-text").textContent = text;
+    rig.t.talk(Math.min(2400, 300 + s.length * 55));
+    $("t-text").textContent = s;
     $("toast").classList.add("show"); buzz(25);
     clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 2800);
   }
-  const OVER_LINES = [
-    () => "나 지금 액체임.",
-    (n) => n + "분 봤는데. 뭐 봤냐?",
-    () => "방금 거 기억나? 그 전 거는?",
-    () => "엄지는 멀쩡하네. 나는 아님.",
-    () => "계속 녹는 중. 신경 쓰지 마.",
-    () => "아침에 '" + S.reason + "' 한다며.",
-    (n) => n + "분째. 알고리즘이 너 키우는 중.",
-  ];
+  const overLine = (i, n) => {
+    const k = i % 7;
+    if (k === 5) return S.reason ? t("o5", { r: S.reason }) : t("o5b", { b: S.budget });
+    return t("o" + k, { n });
+  };
   // prev, now: 분 단위(소수)
   function onAdvance(prev, now) {
     let line = null;
-    (S.th || []).forEach((t, i) => {
-      if (prev < t && now >= t && !S.fired.includes("t" + i)) {
+    (S.th || []).forEach((x, i) => {
+      if (prev < x && now >= x && !S.fired.includes("t" + i)) {
         S.fired.push("t" + i);
-        line = ["지금 몇 분째인지 모르지? " + t + "분째야.", t + "분째. 아직 약속 안이긴 해.", (S.budget - t) + "분 남음. 신중하게 골라."][i];
+        line = t("th" + Math.min(i, 2), { t: x, n: S.budget - x });
       }
     });
     if (prev <= S.budget && now > S.budget && !S.overAck) { showSheet(); return; }
-    (S.overTh || []).forEach((t, i) => {
-      if (prev < t && now >= t && !S.fired.includes("o" + i)) { S.fired.push("o" + i); line = OVER_LINES[i % OVER_LINES.length](t); }
+    (S.overTh || []).forEach((x, i) => {
+      if (prev < x && now >= x && !S.fired.includes("o" + i)) { S.fired.push("o" + i); line = overLine(i, x); }
     });
     if (line) toast(line);
   }
@@ -717,48 +821,47 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
   function showSheet() {
     locked = true; reel.style.overflowY = "hidden";
     rig.s.set("melt", 0.35);
-    const own = S.reason && S.reason !== "다른 거";
-    $("s-quote").textContent = (own ? "“" + S.reason + " 하려고 아낀다.” 아침에 네가 쓴 말이야.\n" : "")
-      + "약속 " + S.budget + "분, 지금 " + usedMin() + "분째.";
+    $("s-quote").textContent = (S.reason ? t("q_own", { r: S.reason }) + "\n" : "") + t("q_nums", { b: S.budget, u: usedMin() });
     $("sheet").hidden = false; rig.s.talk(1800); buzz([30, 60, 30]); $("s-leave").focus();
   }
   function hideSheet() { $("sheet").hidden = true; locked = false; reel.style.overflowY = "scroll"; }
-  $("s-keep").onclick = () => { S.overAck = true; hideSheet(); save(); setTimeout(() => toast("그래. 나는 여기서 녹고 있을게."), 250); };
+  $("s-keep").onclick = () => { S.overAck = true; hideSheet(); save(); setTimeout(() => toast(t("keep_toast")), 250); };
   $("s-leave").onclick = () => { hideSheet(); exitFeed(); };
   $("f-exit").onclick = exitFeed;
   function exitFeed() {
     clearInterval(clock); clock = null;
     if (practice) {
       Object.assign(S, practice); practice = null;
-      S.homeMsg = "연습 끝. 진짜 기록은 그대로야.";
+      S.homeMsg = msg("practice_done");
       save(); go("home"); return;
     }
     S.exitedOnce = true;
-    if (isOver()) S.homeMsg = "약속보다 " + (usedMin() - S.budget) + "분 더 봤네. 나 지금 액체임.";
-    else S.homeMsg = S.used < 60 ? "들어갔다 바로 나왔네. 뭐야." : "오, 탈출했네.";
+    if (isOver()) S.homeMsg = msg("over_home", { n: usedMin() - S.budget });
+    else S.homeMsg = msg(S.used < 60 ? "quick_exit" : "escaped");
     save(); go("home");
     if (!isOver() && S.used >= 60) rig.h.hop(700);
   }
 
-  /* ---------- 하루 넘기기 ---------- */
+  /* ---------- 하루 넘기기 ----------
+     약속을 어겨도 그동안 큰 몸(성장 기록)은 줄이지 않는다. 그날만 녹는다. */
   function nextDay() {
     const kept = !isOver(), um = usedMin();
-    let msg; S.lastMelt = 0; S.lastJoy = kept;
+    let m; S.lastMelt = 0; S.lastJoy = kept;
     if (kept) {
       const g = 0.3 + Math.max(0, (S.baseline - um) / S.baseline) * 3;
       S.size += g; S.streak += 1; if (S.streak % 7 === 0) S.shields += 1;
-      msg = "오. 나 좀 컸다. 어제는 " + fmtMin(um) + ". 오늘은?";
+      m = msg("grew", { m: fmtMin(um) });
     } else if (S.shields > 0 && S.streak > 0) {
-      S.shields -= 1; S.size = Math.max(6, S.size - 0.4); S.lastMelt = 0.25;
-      msg = "방패로 막았어. 연속 기록은 살았음. 몸은 아님.";
+      S.shields -= 1; S.lastMelt = 0.25;
+      m = msg("shielded");
     } else {
-      S.streak = 0; S.size = Math.max(6, S.size - 0.6); S.lastMelt = 0.35;
-      msg = "어제 좀 녹았지. 어제는 어제고. 오늘은?";
+      S.streak = 0; S.lastMelt = 0.35;
+      m = msg("melted");
     }
     S.mins.push(um); S.kept.push(kept);
     S.baseline = Math.max(5, avg(SEED.concat(S.mins).slice(-7)));
     S.lastBudget = S.budget;
-    Object.assign(S, { day: S.day + 1, used: 0, fired: [], overAck: false, exitedOnce: false, morningMsg: msg, homeMsg: "" });
+    Object.assign(S, { day: S.day + 1, used: 0, fired: [], overAck: false, exitedOnce: false, morningMsg: m, homeMsg: null });
     save(); go("promise");
   }
 
@@ -774,7 +877,7 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
   function nativeUi() {
     const on = !!NATIVE.isCounting();
     $("h-perm").hidden = on;
-    $("h-watch").textContent = on ? "쇼츠 보러 가기" : "시간 재기 켜기";
+    $("h-watch").textContent = on ? t("watch") : t("watch_off");
   }
   function nativeSync() {
     if (!NATIVE || !$("feed").hidden) return;
@@ -792,7 +895,7 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
       if (!$("home").hidden) {
         homeNums();
         if (isOver() !== wasOver && isOver()) {
-          S.homeMsg = "약속보다 " + (usedMin() - S.budget) + "분 더 봤네. 나 지금 액체임.";
+          S.homeMsg = msg("over_home", { n: usedMin() - S.budget });
           say($("h-bubble"), rig.h, S.homeMsg);
         }
       }
@@ -803,17 +906,19 @@ details.dev button { font-size: 13px; padding: 10px; border-radius: 12px; backgr
   $("h-watch").onclick = () => {
     if (!NATIVE) return openFeed();
     if (!NATIVE.isCounting()) return NATIVE.openAccessibilitySettings();
-    if (!NATIVE.openShorts()) say($("h-bubble"), rig.h, "인스타도 유튜브도 없네. 오히려 좋아.");
+    if (!NATIVE.openShorts()) say($("h-bubble"), rig.h, msg("no_apps"));
   };
   $("h-perm-btn").onclick = () => NATIVE && NATIVE.openAccessibilitySettings();
   $("d-practice").onclick = openFeed;
   $("d-next").onclick = nextDay;
-  $("d-reset").onclick = () => { S = fresh(); save(); go("promise"); };
+  $("d-reset").onclick = () => { S = fresh(); LANG = S.lang; save(); applyStatic(); go("promise"); };
+  document.querySelectorAll(".lang").forEach((b) => b.addEventListener("click", switchLang));
   if (NATIVE) {
     $("d-next").hidden = true; $("d-practice").hidden = false;
     window.__pengomNativeRefresh = nativeSync;
     setInterval(nativeSync, 1500);
   }
+  applyStatic();
 
   const pad2 = (n) => String(n).padStart(2, "0");
   const tick = () => { const d = new Date(); $("clock").textContent = d.getHours() + ":" + pad2(d.getMinutes()); };
